@@ -1,0 +1,95 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}SGOM{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <script src="{% static 'js/script.js' %}" defer></script>
+</head>
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">S</div>
+            <div>
+                <h2>SGOM<span>Sistema</span></h2>
+                <small>GESTÃO AUTOMOTIVA</small>
+            </div>
+        </div>
+
+        <div class="menu-label">MENU PRINCIPAL</div>
+
+        <nav class="menu">
+            <a href="{% url 'dashboard' %}" class="menu-item active">
+                <span>▦</span> Dashboard
+            </a>
+
+            <a href="/admin/clientes/cliente/" class="menu-item">
+                <span>♙</span> Clientes
+            </a>
+
+            <a href="/admin/veiculos/veiculo/" class="menu-item">
+                <span>▰</span> Veículos
+            </a>
+
+            <a href="/admin/funcionarios/funcionario/" class="menu-item">
+                <span>♧</span> Funcionários
+            </a>
+
+            <a href="/admin/servicos/servico/" class="menu-item">
+                <span>⚙</span> Serviços
+            </a>
+
+            <a href="/admin/ordens_servico/ordemservico/" class="menu-item">
+                <span>▤</span> Ordens de Serviço
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="status-dot"></div>
+            Sistema operacional
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <span class="breadcrumb">SGOM /</span>
+                <strong>{% block page_name %}Dashboard{% endblock %}</strong>
+            </div>
+
+            <div class="user-area">
+    <div class="user-avatar">
+        {{ request.user.username|first|upper }}
+    </div>
+
+    <div>
+        <strong>{{ request.user.username }}</strong>
+        <small>Usuário do sistema</small>
+    </div>
+
+    <form method="POST" action="{% url 'logout' %}">
+        {% csrf_token %}
+        <button type="submit" class="logout-button">
+            Sair
+        </button>
+    </form>
+</div>
+        </header>
+
+        <section class="page-content">
+            {% block content %}{% endblock %}
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>

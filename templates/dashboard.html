@@ -1,0 +1,134 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Dashboard | AutoManager{% endblock %}
+{% block page_name %}Dashboard{% endblock %}
+
+{% block content %}
+
+<div class="welcome">
+    <div>
+        <span class="eyebrow">VISÃO GERAL</span>
+        <h1>Painel de controle</h1>
+        <p>Acompanhe as atividades e os indicadores da sua oficina.</p>
+    </div>
+
+    <a href="/admin/ordens_servico/ordemservico/add/" class="primary-button">
+        + Nova ordem de serviço
+    </a>
+</div>
+
+<div class="stats-grid">
+
+    <div class="stat-card">
+        <div class="stat-top">
+            <span>Clientes cadastrados</span>
+            <span class="stat-icon">♙</span>
+        </div>
+        <h2>{{ total_clientes }}</h2>
+        <small>Clientes registrados</small>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-top">
+            <span>Veículos</span>
+            <span class="stat-icon">▰</span>
+        </div>
+        <h2>{{ total_veiculos }}</h2>
+        <small>Veículos cadastrados</small>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-top">
+            <span>Funcionários</span>
+            <span class="stat-icon">♧</span>
+        </div>
+        <h2>{{ total_funcionarios }}</h2>
+        <small>Profissionais cadastrados</small>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-top">
+            <span>Serviços</span>
+            <span class="stat-icon">⚙</span>
+        </div>
+        <h2>{{ total_servicos }}</h2>
+        <small>Serviços disponíveis</small>
+    </div>
+
+</div>
+
+<div class="content-grid">
+
+    <section class="panel">
+        <div class="panel-header">
+            <div>
+                <h3>Ordens de serviço recentes</h3>
+                <p>Acompanhe os últimos registros da oficina.</p>
+            </div>
+            <a href="/admin/ordens_servico/ordemservico/">Ver todas</a>
+        </div>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>OS</th>
+                        <th>Cliente</th>
+                        <th>Veículo</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for ordem in ultimas_ordens %}
+                    <tr>
+                        <td>#{{ ordem.id }}</td>
+                        <td>{{ ordem.cliente.nome }}</td>
+                        <td>{{ ordem.veiculo.modelo }}</td>
+                        <td>
+                            <span class="status status-{{ ordem.status|lower }}">
+                                {{ ordem.get_status_display }}
+                            </span>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="4" class="empty">
+                            Nenhuma ordem de serviço cadastrada.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section class="panel summary-panel">
+        <h3>Resumo das ordens</h3>
+        <p>Situação atual dos atendimentos.</p>
+
+        <div class="summary-item">
+            <div class="summary-indicator red"></div>
+            <div>
+                <strong>{{ ordens_abertas }}</strong>
+                <span>Ordens abertas</span>
+            </div>
+        </div>
+
+        <div class="summary-item">
+            <div class="summary-indicator orange"></div>
+            <div>
+                <strong>{{ ordens_andamento }}</strong>
+                <span>Em andamento</span>
+            </div>
+        </div>
+
+        <a href="/admin/ordens_servico/ordemservico/" class="secondary-button">
+            Gerenciar ordens
+        </a>
+    </section>
+
+</div>
+
+{% endblock %}
