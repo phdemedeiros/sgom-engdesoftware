@@ -1,0 +1,104 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Clientes | AutoManager{% endblock %}
+{% block page_name %}Clientes{% endblock %}
+
+{% block content %}
+
+<div class="module-header">
+    <div>
+        <h1>Clientes</h1>
+        <p>Gerencie os clientes cadastrados na oficina.</p>
+    </div>
+
+    <a href="{% url 'clientes:adicionar' %}" class="btn-primary">
+        + Novo cliente
+    </a>
+</div>
+
+<div class="module-stats">
+    <div class="stat-card">
+        <span>Total de clientes</span>
+        <strong>{{ total_clientes }}</strong>
+    </div>
+</div>
+
+<div class="content-card">
+
+    <div class="table-header">
+        <div>
+            <h2>Clientes cadastrados</h2>
+            <p>Consulte e gerencie os registros.</p>
+        </div>
+
+        <form method="GET" class="search-form">
+            <input
+                type="text"
+                name="busca"
+                placeholder="Buscar por nome, CPF ou telefone..."
+                value="{{ busca }}"
+            >
+            <button type="submit">Pesquisar</button>
+        </form>
+    </div>
+
+    <div class="table-responsive">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Nome</th>
+                    <th>CPF</th>
+                    <th>Telefone</th>
+                    <th>E-mail</th>
+                    <th>Data de cadastro</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for cliente in clientes %}
+                <tr>
+                    <td><strong>{{ cliente.nome }}</strong></td>
+                    <td>{{ cliente.cpf }}</td>
+                    <td>{{ cliente.telefone }}</td>
+                    <td>{{ cliente.email|default:"Não informado" }}</td>
+                    <td>{{ cliente.data_cadastro|date:"d/m/Y" }}</td>
+
+                    <td>
+                        <div class="action-buttons">
+                            <a
+                                href="{% url 'clientes:editar' cliente.id %}"
+                                class="btn-edit"
+                            >
+                                Editar
+                            </a>
+
+                            <a
+                                href="{% url 'clientes:excluir' cliente.id %}"
+                                class="btn-delete"
+                            >
+                                Excluir
+                            </a>
+                        </div>
+                    </td>
+                </tr>
+
+                {% empty %}
+                <tr>
+                    <td colspan="6" class="empty-table">
+                        {% if busca %}
+                            Nenhum cliente encontrado para essa pesquisa.
+                        {% else %}
+                            Nenhum cliente cadastrado ainda.
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+{% endblock %}

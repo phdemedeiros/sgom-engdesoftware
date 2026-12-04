@@ -1,0 +1,45 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Excluir cliente | AutoManager{% endblock %}
+{% block page_name %}Excluir cliente{% endblock %}
+
+{% block content %}
+
+<div class="module-header">
+    <div>
+        <h1>Excluir cliente</h1>
+        <p>Confirme a exclusão do registro.</p>
+    </div>
+</div>
+
+<div class="content-card delete-card">
+
+    <h2>Tem certeza que deseja excluir este cliente?</h2>
+
+    <p>
+        Você está prestes a excluir o cadastro de
+        <strong>{{ cliente.nome }}</strong>.
+    </p>
+
+    <p class="delete-warning">
+        Essa ação não poderá ser desfeita.
+    </p>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <div class="form-actions">
+            <a href="{% url 'clientes:lista' %}" class="btn-secondary">
+                Cancelar
+            </a>
+
+            <button type="submit" class="btn-delete">
+                Confirmar exclusão
+            </button>
+        </div>
+    </form>
+
+</div>
+
+{% endblock %}

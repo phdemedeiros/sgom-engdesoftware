@@ -29,7 +29,7 @@
                 <span>▦</span> Dashboard
             </a>
 
-            <a href="/admin/clientes/cliente/" class="menu-item">
+            <a href="{% url 'clientes:lista' %}" class="menu-item">
                 <span>♙</span> Clientes
             </a>
 
@@ -84,6 +84,15 @@
         </header>
 
         <section class="page-content">
+
+        {% if messages %}
+        {% for message in messages %}
+            <div class="system-message">
+                {{ message }}
+            </div>
+            {% endfor %}
+            {% endif %}
+
             {% block content %}{% endblock %}
         </section>
 
