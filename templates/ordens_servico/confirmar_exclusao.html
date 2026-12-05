@@ -1,0 +1,21 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Excluir ordem | AutoManager{% endblock %}
+{% block page_name %}Excluir ordem{% endblock %}
+
+{% block content %}
+<div class="content-card delete-card">
+    <h2>Deseja realmente excluir esta ordem de serviço?</h2>
+    <p>Ordem <strong>#{{ ordem.id }}</strong> — {{ ordem.cliente.nome }}</p>
+    <p class="delete-warning">Os itens associados a esta ordem também serão excluídos.</p>
+
+    <form method="POST">
+        {% csrf_token %}
+        <div class="form-actions">
+            <a href="{% url 'ordens_servico:lista' %}" class="btn-secondary">Cancelar</a>
+            <button type="submit" class="btn-delete">Confirmar exclusão</button>
+        </div>
+    </form>
+</div>
+{% endblock %}

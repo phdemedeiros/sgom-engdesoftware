@@ -1,0 +1,21 @@
+
+{% extends 'base.html' %}
+
+{% block title %}{{ titulo }} | SGOM{% endblock %}
+{% block page_name %}{{ titulo }}{% endblock %}
+
+{% block content %}
+<div class="content-card delete-card">
+    <h2>Deseja realmente excluir este veículo?</h2>
+    <p><strong>{{ objeto }}</strong></p>
+    <p class="delete-warning">Se houver ordens de serviço associadas, a exclusão não será permitida.</p>
+
+    <form method="POST">
+        {% csrf_token %}
+        <div class="form-actions">
+            <a href="{% url 'veiculos:lista' %}" class="btn-secondary">Cancelar</a>
+            <button type="submit" class="btn-delete">Confirmar exclusão</button>
+        </div>
+    </form>
+</div>
+{% endblock %}

@@ -15,6 +15,7 @@ class Veiculo(models.Model):
     ano = models.PositiveIntegerField()
     placa = models.CharField(max_length=10, unique=True)
     cor = models.CharField(max_length=50)
+    quilometragem = models.PositiveIntegerField(default=0)
 
     def __str__(self):
         return f'{self.marca} {self.modelo} - {self.placa}'

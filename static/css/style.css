@@ -788,3 +788,152 @@ td {
     color: #a8e6ba;
     font-size: 13px;
 }
+
+
+/* CAMPOS DE SELEÇÃO E FILTROS */
+
+.search-form select {
+    padding: 10px;
+    background: #101114;
+    color: #fff;
+    border: 1px solid #383940;
+    border-radius: 6px;
+}
+
+.form-group select {
+    width: 100%;
+    padding: 12px;
+    background: #101114;
+    color: #fff;
+    border: 1px solid #383940;
+    border-radius: 6px;
+}
+
+/* CHECKBOX */
+
+.checkbox-label {
+    display: flex !important;
+    align-items: center;
+    gap: 10px;
+}
+
+.checkbox-label input,
+.delete-item input {
+    width: auto;
+    accent-color: #e53945;
+}
+
+/* ORDENS DE SERVIÇO */
+
+.form-section-title {
+    color: #fff;
+    font-size: 18px;
+    margin: 0 0 22px;
+}
+
+.form-description {
+    color: #999aa3;
+    font-size: 13px;
+    margin: -10px 0 20px;
+}
+
+.order-items-card {
+    margin-top: 22px;
+}
+
+.order-items-card .data-table input,
+.order-items-card .data-table select {
+    min-width: 110px;
+    max-width: 100%;
+    padding: 9px;
+    background: #101114;
+    color: #fff;
+    border: 1px solid #383940;
+    border-radius: 5px;
+}
+
+.delete-item {
+    color: #ff8991;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+/* SITUAÇÕES DAS ORDENS */
+
+.status {
+    display: inline-block;
+    padding: 6px 9px;
+    border-radius: 5px;
+    font-size: 11px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.status-aberta {
+    background: #44351e;
+    color: #f5c66c;
+}
+
+.status-em_andamento {
+    background: #20374c;
+    color: #82c5ff;
+}
+
+.status-aguardando_peca {
+    background: #44351e;
+    color: #f5c66c;
+}
+
+.status-concluida {
+    background: #20382b;
+    color: #8ed5a5;
+}
+
+.status-cancelada {
+    background: #492329;
+    color: #ff8991;
+}
+
+/* Campos de seleção com pesquisa */
+.ts-wrapper {
+    width: 100%;
+}
+
+.ts-control {
+    background: #1e1e1e !important;
+    border: 1px solid #383838 !important;
+    border-radius: 8px !important;
+    color: #fff !important;
+    padding: 11px 12px !important;
+    min-height: 44px;
+    box-shadow: none !important;
+}
+
+.ts-control input {
+    color: #fff !important;
+}
+
+.ts-dropdown {
+    background: #1e1e1e !important;
+    border: 1px solid #383838 !important;
+    color: #fff !important;
+}
+
+.ts-dropdown .option {
+    padding: 10px 12px;
+    color: #ddd;
+}
+
+.ts-dropdown .active {
+    background: #b91c1c !important;
+    color: #fff !important;
+}
+
+.ts-dropdown .selected {
+    background: #383838 !important;
+    color: #fff !important;
+}
+
+.ts-control.focus {
+    border-color: #dc2626 !important;
+}

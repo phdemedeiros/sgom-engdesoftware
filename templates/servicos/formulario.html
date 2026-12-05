@@ -1,0 +1,41 @@
+
+{% extends 'base.html' %}
+
+{% block title %}{{ titulo }} | AutoManager{% endblock %}
+{% block page_name %}{{ titulo }}{% endblock %}
+
+{% block content %}
+<div class="module-header">
+    <div>
+        <h1>{{ titulo }}</h1>
+        <p>Informe os dados e valores do serviço.</p>
+    </div>
+    <a href="{% url 'servicos:lista' %}" class="btn-secondary">Voltar</a>
+</div>
+
+<div class="content-card form-card">
+    <form method="POST">
+        {% csrf_token %}
+        <div class="form-grid">
+            {% for field in form %}
+            <div class="form-group {% if field.name == 'descricao' %}full-width{% endif %}">
+                {% if field.field.widget.input_type == 'checkbox' %}
+                    <label class="checkbox-label">{{ field }} {{ field.label }}</label>
+                {% else %}
+                    <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                    {{ field }}
+                {% endif %}
+                {% for error in field.errors %}
+                    <span class="field-error">{{ error }}</span>
+                {% endfor %}
+            </div>
+            {% endfor %}
+        </div>
+
+        <div class="form-actions">
+            <a href="{% url 'servicos:lista' %}" class="btn-secondary">Cancelar</a>
+            <button type="submit" class="btn-primary">Salvar serviço</button>
+        </div>
+    </form>
+</div>
+{% endblock %}

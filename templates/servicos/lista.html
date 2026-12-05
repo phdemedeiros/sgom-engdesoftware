@@ -1,0 +1,78 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Serviços | AutoManager{% endblock %}
+{% block page_name %}Serviços{% endblock %}
+
+{% block content %}
+<div class="module-header">
+    <div>
+        <h1>Serviços</h1>
+        <p>Gerencie o catálogo de serviços da oficina.</p>
+    </div>
+    <a href="{% url 'servicos:adicionar' %}" class="btn-primary">+ Novo serviço</a>
+</div>
+
+<div class="module-stats">
+    <div class="stat-card">
+        <span>Total de serviços</span>
+        <strong>{{ total_servicos }}</strong>
+    </div>
+</div>
+
+<div class="content-card">
+    <div class="table-header">
+        <div>
+            <h2>Catálogo de serviços</h2>
+            <p>Consulte preços e tempos estimados.</p>
+        </div>
+        <form method="GET" class="search-form">
+            <input type="text" name="busca" value="{{ busca }}"
+                   placeholder="Buscar serviço...">
+            <button type="submit">Pesquisar</button>
+        </form>
+    </div>
+
+    <div class="table-responsive">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Serviço</th>
+                    <th>Descrição</th>
+                    <th>Preço</th>
+                    <th>Tempo estimado</th>
+                    <th>Situação</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for servico in servicos %}
+                <tr>
+                    <td><strong>{{ servico.nome }}</strong></td>
+                    <td>{{ servico.descricao|default:"—"|truncatechars:55 }}</td>
+                    <td>R$ {{ servico.preco|floatformat:2 }}</td>
+                    <td>{{ servico.tempo_estimado }} min</td>
+                    <td>
+                        {% if servico.ativo %}
+                            <span class="status status-concluida">Ativo</span>
+                        {% else %}
+                            <span class="status status-cancelada">Inativo</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        <div class="action-buttons">
+                            <a href="{% url 'servicos:editar' servico.id %}" class="btn-edit">Editar</a>
+                            <a href="{% url 'servicos:excluir' servico.id %}" class="btn-delete">Excluir</a>
+                        </div>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="6" class="empty-table">Nenhum serviço encontrado.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
