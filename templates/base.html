@@ -40,9 +40,11 @@
              <span>▰</span> Veículos
              </a>
 
+            {% if perms.funcionarios.view_funcionario %} 
             <a href="{% url 'funcionarios:lista' %}" class="menu-item">
               <span>♧</span> Funcionários
              </a>
+            {% endif %} 
 
             <a href="{% url 'servicos:lista' %}" class="menu-item">
              <span>⚙</span> Serviços

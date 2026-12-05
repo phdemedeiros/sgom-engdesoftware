@@ -1,6 +1,6 @@
 
 from django.db import models
-
+from django.conf import settings
 
 class Funcionario(models.Model):
 
@@ -10,6 +10,14 @@ class Funcionario(models.Model):
         ('ATENDENTE', 'Atendente'),
         ('AUXILIAR', 'Auxiliar'),
     ]
+
+    usuario = models.OneToOneField(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name='cadastro_funcionario'
+    )
 
     nome = models.CharField(max_length=150)
     cpf = models.CharField(max_length=14, unique=True)
